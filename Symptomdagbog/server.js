@@ -29,9 +29,34 @@ app.get("/api/patients", async (req, res) => {
 app.post("/api/registreringer", async (req, res) => {
     const { patient_id, symptom, severity } = req.body ?? {};
 
-    if (!patient_id || !symptom || !severity) {
+    if (!patient_id || !symptom || severity === undefined) {
         return res.status(400).json({
             error: "patient, symptom og sværhedsgrad skal med"
+        });
+    }
+
+    const tilladteSymptomer = [
+        "Migræne",
+        "Svimmelhed",
+        "Smerter",
+        "Kvalme"
+    ];
+
+    if (!tilladteSymptomer.includes(symptom)) {
+        return res.status(400).json({
+            error: "ugyldigt symptom"
+        });
+    }
+
+    const severityTal = Number(severity);
+
+    if (
+        !Number.isInteger(severityTal) ||
+        severityTal < 1 ||
+        severityTal > 5
+    ) {
+        return res.status(400).json({
+            error: "sværhedsgrad skal være mellem 1 og 5"
         });
     }
 
@@ -39,13 +64,19 @@ app.post("/api/registreringer", async (req, res) => {
         const registrering = await opretRegistrering(
             patient_id,
             symptom,
-            severity
+            severityTal
         );
 
         res.status(201).json(registrering);
 
     } catch (err) {
         console.error(err);
+
+        if (err.code === "23503") {
+            return res.status(400).json({
+                error: "patient findes ikke"
+            });
+        }
 
         res.status(500).json({
             error: "serverfejl"
