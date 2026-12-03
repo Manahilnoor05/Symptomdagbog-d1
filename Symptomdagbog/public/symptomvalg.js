@@ -161,11 +161,6 @@ alert("Registreringen er gemt.");
 
 
     nulstilKnapper();
- // Når listen ændres,
-    // tegnes historikken igen
-
-    tegnHistorik();
-
 
     alert(
         "Registreringen er gemt."
