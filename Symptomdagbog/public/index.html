@@ -19,11 +19,15 @@
 
             <h1>Symptomdagbog</h1>
 
-            <p>Log ind for at registrere dine symptomer.</p>
+            <p>
+                Log ind for at registrere dine symptomer.
+            </p>
 
             <form id="login-form">
 
-                <label for="brugernavn">Brugernavn</label>
+                <label for="brugernavn">
+                    Brugernavn
+                </label>
 
                 <input
                     type="text"
@@ -32,7 +36,9 @@
                     required
                 >
 
-                <label for="kodeord">Kodeord</label>
+                <label for="kodeord">
+                    Kodeord
+                </label>
 
                 <input
                     type="password"
@@ -50,7 +56,7 @@
         </section>
 
 
-        <!-- FORSIDE -->
+        <!-- FORSIDE EFTER LOGIN -->
         <section id="forside" class="side skjult">
 
             <h1>Velkommen</h1>
@@ -61,19 +67,33 @@
 
             <div class="forside-knapper">
 
-                <button onclick="window.location.href='symptomvalg.html'">
+                <button
+                    type="button"
+                    onclick="window.location.href='symptomvalg.html'"
+                >
                     Registrer symptom
                 </button>
 
-                <button onclick="window.location.href='historik.html'">
+                <button
+                    type="button"
+                    onclick="window.location.href='historik.html'"
+                >
                     Se historik
                 </button>
 
             </div>
 
+            <button
+                id="logout-knap"
+                type="button"
+            >
+                Log ud
+            </button>
+
         </section>
 
     </main>
+
 
     <script src="forside.js"></script>
 
