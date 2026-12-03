@@ -1,32 +1,201 @@
 import express from "express";
 import cors from "cors";
+import cookieSession from "cookie-session";
+
 import {
     opretRegistrering,
     hentRegistreringer
 } from "./symptomregistreringer.js";
+
 import { hentPatienter } from "./patients.js";
+
 
 const app = express();
 
+app.set("trust proxy", 1);
+
 app.use(cors());
 app.use(express.json());
+
+
+// -----------------------
+// SESSION
+// -----------------------
+
+app.use(
+    cookieSession({
+        name: "session",
+        keys: [process.env.SESSION_SECRET],
+        httpOnly: true,
+        sameSite: "lax",
+        secure: process.env.NODE_ENV === "production"
+    })
+);
+
+
+// -----------------------
+// BRUGERE
+// -----------------------
+
+const brugere = {
+    alisha: {
+        kodeord: process.env.ALISHA_PASSWORD,
+        patient_id: 1
+    },
+    manahil: {
+        kodeord: process.env.MANAHIL_PASSWORD,
+        patient_id: 2
+    },
+    saga: {
+        kodeord: process.env.SAGA_PASSWORD,
+        patient_id: 3
+    },
+    testbruger: {
+        kodeord: process.env.TESTBRUGER_PASSWORD,
+        patient_id: 4
+    }
+};
+
+
+// -----------------------
+// BESKYT HTML-SIDER
+// -----------------------
+
+app.use((req, res, next) => {
+    const beskyttedeSider = [
+        "/symptomvalg.html",
+        "/historik.html"
+    ];
+
+    if (
+        beskyttedeSider.includes(req.path) &&
+        !req.session?.bruger
+    ) {
+        return res.redirect("/index.html");
+    }
+
+    next();
+});
+
+
+// Public-mappen skal komme EFTER beskyttelsen
 app.use(express.static("public"));
+
+
+// -----------------------
+// FORSIDE
+// -----------------------
 
 app.get("/", (req, res) => {
     res.redirect("/index.html");
 });
 
-app.get("/api/patients", async (req, res) => {
+
+// -----------------------
+// LOGIN
+// -----------------------
+
+app.post("/api/login", (req, res) => {
+    const { brugernavn, kodeord } = req.body ?? {};
+
+    if (!brugernavn || !kodeord) {
+        return res.status(400).json({
+            error: "brugernavn og kodeord skal udfyldes"
+        });
+    }
+
+    const bruger = brugere[brugernavn.toLowerCase()];
+
+    if (!bruger || kodeord !== bruger.kodeord) {
+        return res.status(401).json({
+            error: "forkert brugernavn eller kodeord"
+        });
+    }
+
+    req.session.bruger = {
+        brugernavn: brugernavn.toLowerCase(),
+        patient_id: bruger.patient_id
+    };
+
+    return res.status(200).json({
+        message: "login godkendt",
+        brugernavn: brugernavn.toLowerCase(),
+        patient_id: bruger.patient_id
+    });
+});
+
+
+// -----------------------
+// LOGOUT
+// -----------------------
+
+app.post("/api/logout", (req, res) => {
+    req.session = null;
+
+    return res.status(200).json({
+        message: "logget ud"
+    });
+});
+
+
+// -----------------------
+// SESSION-TJEK
+// -----------------------
+
+app.get("/api/session", (req, res) => {
+    if (!req.session?.bruger) {
+        return res.status(401).json({
+            error: "ikke logget ind"
+        });
+    }
+
+    return res.status(200).json({
+        brugernavn: req.session.bruger.brugernavn,
+        patient_id: req.session.bruger.patient_id
+    });
+});
+
+
+// -----------------------
+// KRÆV LOGIN
+// -----------------------
+
+function kravLogin(req, res, next) {
+    if (!req.session?.bruger) {
+        return res.status(401).json({
+            error: "du skal være logget ind"
+        });
+    }
+
+    next();
+}
+
+
+// -----------------------
+// PATIENTER
+// -----------------------
+
+app.get("/api/patients", kravLogin, async (req, res) => {
     try {
         const patients = await hentPatienter();
+
         res.status(200).json(patients);
+
     } catch (err) {
         console.error(err);
-        res.status(500).json({ error: "Databasefejl" });
+
+        res.status(500).json({
+            error: "Databasefejl"
+        });
     }
 });
 
-app.post("/api/registreringer", async (req, res) => {
+
+// -----------------------
+// OPRET REGISTRERING
+// -----------------------
+
+app.post("/api/registreringer", kravLogin, async (req, res) => {
     const { patient_id, symptom, severity } = req.body ?? {};
 
     if (!patient_id || !symptom || severity === undefined) {
@@ -85,7 +254,11 @@ app.post("/api/registreringer", async (req, res) => {
 });
 
 
-app.get("/api/registreringer", async (req, res) => {
+// -----------------------
+// HENT REGISTRERINGER
+// -----------------------
+
+app.get("/api/registreringer", kravLogin, async (req, res) => {
     try {
         const registreringer = await hentRegistreringer();
 
@@ -99,6 +272,11 @@ app.get("/api/registreringer", async (req, res) => {
         });
     }
 });
+
+
+// -----------------------
+// START SERVER
+// -----------------------
 
 app.listen(3000, () => {
     console.log("Serveren kører på http://localhost:3000");
