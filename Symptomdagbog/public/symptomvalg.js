@@ -139,7 +139,6 @@ const response = await fetch("/api/registreringer", {
         "Content-Type": "application/json"
     },
     body: JSON.stringify({
-        patient_id: 1,
         symptom: state.valgtSymptom,
         severity: state.valgtRating
     })
