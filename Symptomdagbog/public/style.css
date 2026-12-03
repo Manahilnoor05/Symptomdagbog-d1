@@ -763,3 +763,65 @@ tr:hover td {
         height: 46px;
     }
 }
+/* -----------------------
+   HISTORIK - GRAFER
+----------------------- */
+
+.grafer-container {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+    margin-top: 30px;
+    margin-bottom: 40px;
+}
+
+.graf-kort {
+    background-color: white;
+    border-radius: 16px;
+    padding: 22px;
+    border: 1px solid #e5e7eb;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+}
+
+.graf-kort h2 {
+    margin-top: 0;
+    margin-bottom: 5px;
+    font-size: 20px;
+}
+
+.graf-beskrivelse {
+    margin-top: 0;
+    margin-bottom: 20px;
+    font-size: 14px;
+    color: #666;
+}
+
+.graf-kort canvas {
+    width: 100% !important;
+    height: 260px !important;
+}
+
+.ingen-data {
+    padding: 30px 10px;
+    text-align: center;
+    color: #777;
+    font-style: italic;
+}
+
+.historik-overskrift {
+    margin-top: 40px;
+    margin-bottom: 20px;
+}
+
+
+/* MOBIL */
+
+@media (max-width: 700px) {
+    .grafer-container {
+        grid-template-columns: 1fr;
+    }
+
+    .graf-kort canvas {
+        height: 220px !important;
+    }
+}

@@ -78,7 +78,6 @@ app.use((req, res, next) => {
 });
 
 
-// Public-mappen skal komme EFTER beskyttelsen
 app.use(express.static("public"));
 
 
@@ -201,9 +200,9 @@ app.post("/api/registreringer", kravLogin, async (req, res) => {
     const patient_id = req.session.bruger.patient_id;
 
     if (!symptom || severity === undefined) {
-    return res.status(400).json({
-        error: "symptom og sværhedsgrad skal med"
-    });
+        return res.status(400).json({
+            error: "symptom og sværhedsgrad skal med"
+        });
     }
 
     const tilladteSymptomer = [
@@ -258,11 +257,16 @@ app.post("/api/registreringer", kravLogin, async (req, res) => {
 
 // -----------------------
 // HENT REGISTRERINGER
+// KUN FOR DEN LOGGEDE PATIENT
 // -----------------------
 
 app.get("/api/registreringer", kravLogin, async (req, res) => {
     try {
-        const registreringer = await hentRegistreringer();
+        const patientId =
+            req.session.bruger.patient_id;
+
+        const registreringer =
+            await hentRegistreringer(patientId);
 
         res.status(200).json(registreringer);
 

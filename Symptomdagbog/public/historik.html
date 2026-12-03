@@ -1,45 +1,148 @@
-
 <!DOCTYPE html>
 <html lang="da">
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
 
     <title>Historik</title>
 
-    <link rel="stylesheet" href="style.css">
+    <link
+        rel="stylesheet"
+        href="style.css"
+    >
 </head>
 
 <body>
 
     <main class="container">
 
-        <!-- FULD HISTORIK -->
-        <section id="historik-side" class="side">
+        <section
+            id="historik-side"
+            class="side"
+        >
 
             <h1>Historik</h1>
-            <div id="historik-liste"></div>
 
             <p>
-                Her kan du se dine tidligere symptomregistreringer.
+                Her kan du se dine tidligere symptomregistreringer
+                og følge udviklingen i hvert symptom over tid.
             </p>
+
+
+            <!-- GRAFER -->
+
+            <div class="grafer-container">
+
+                <div class="graf-kort">
+                    <h2>Migræne</h2>
+                    <p class="graf-beskrivelse">
+                        Udvikling i sværhedsgrad over tid
+                    </p>
+                    <canvas id="graf-migraene"></canvas>
+                    <p
+                        id="ingen-migraene"
+                        class="ingen-data"
+                    >
+                        Ingen registreringer endnu.
+                    </p>
+                </div>
+
+
+                <div class="graf-kort">
+                    <h2>Svimmelhed</h2>
+                    <p class="graf-beskrivelse">
+                        Udvikling i sværhedsgrad over tid
+                    </p>
+                    <canvas id="graf-svimmelhed"></canvas>
+                    <p
+                        id="ingen-svimmelhed"
+                        class="ingen-data"
+                    >
+                        Ingen registreringer endnu.
+                    </p>
+                </div>
+
+
+                <div class="graf-kort">
+                    <h2>Smerter</h2>
+                    <p class="graf-beskrivelse">
+                        Udvikling i sværhedsgrad over tid
+                    </p>
+                    <canvas id="graf-smerter"></canvas>
+                    <p
+                        id="ingen-smerter"
+                        class="ingen-data"
+                    >
+                        Ingen registreringer endnu.
+                    </p>
+                </div>
+
+
+                <div class="graf-kort">
+                    <h2>Kvalme</h2>
+                    <p class="graf-beskrivelse">
+                        Udvikling i sværhedsgrad over tid
+                    </p>
+                    <canvas id="graf-kvalme"></canvas>
+                    <p
+                        id="ingen-kvalme"
+                        class="ingen-data"
+                    >
+                        Ingen registreringer endnu.
+                    </p>
+                </div>
+
+            </div>
+
+
+            <!-- REGISTRERINGSHISTORIK -->
+
+            <h2 class="historik-overskrift">
+                Tidligere registreringer
+            </h2>
 
             <div id="historik-liste"></div>
 
-            <button onclick="window.location.href='symptomvalg.html'">
-                Ny registrering
-            </button>
 
-            <button onclick="window.location.href='index.html'">
-                Tilbage til forsiden
-            </button>
+            <!-- KNAPPER -->
+
+            <div class="historik-knapper">
+
+                <button
+                    onclick="window.location.href='symptomvalg.html'"
+                >
+                    Ny registrering
+                </button>
+
+                <button
+                    onclick="window.location.href='index.html'"
+                >
+                    Tilbage til forsiden
+                </button>
+
+            </div>
 
         </section>
 
     </main>
 
-<script src="historik.js"></script>
+
+    <!-- CHART.JS -->
+
+    <script
+        src="https://cdn.jsdelivr.net/npm/chart.js">
+    </script>
+
+
+    <!-- VORES JAVASCRIPT -->
+
+    <script src="historik.js"></script>
+
 </body>
 
 </html>
