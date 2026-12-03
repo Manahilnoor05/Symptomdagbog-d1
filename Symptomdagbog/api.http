@@ -22,3 +22,46 @@ Content-Type: application/json
   "patient_id": 1,
   "severity": 4
 }
+
+### Gyldig registrering - skal give 201
+POST http://localhost:3000/api/registreringer
+Content-Type: application/json
+
+{
+  "patient_id": 1,
+  "symptom": "Migræne",
+  "severity": 4
+}
+
+
+### Ugyldig severity - skal give 400
+POST http://localhost:3000/api/registreringer
+Content-Type: application/json
+
+{
+  "patient_id": 1,
+  "symptom": "Migræne",
+  "severity": 8
+}
+
+
+### Ugyldigt symptom - skal give 400
+POST http://localhost:3000/api/registreringer
+Content-Type: application/json
+
+{
+  "patient_id": 1,
+  "symptom": "Ondt i halsen",
+  "severity": 3
+}
+
+
+### Ukendt patient - skal give 400
+POST http://localhost:3000/api/registreringer
+Content-Type: application/json
+
+{
+  "patient_id": 99999,
+  "symptom": "Migræne",
+  "severity": 3
+}
