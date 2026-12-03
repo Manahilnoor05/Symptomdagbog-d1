@@ -196,12 +196,14 @@ app.get("/api/patients", kravLogin, async (req, res) => {
 // -----------------------
 
 app.post("/api/registreringer", kravLogin, async (req, res) => {
-    const { patient_id, symptom, severity } = req.body ?? {};
+    const { symptom, severity } = req.body ?? {};
 
-    if (!patient_id || !symptom || severity === undefined) {
-        return res.status(400).json({
-            error: "patient, symptom og sværhedsgrad skal med"
-        });
+    const patient_id = req.session.bruger.patient_id;
+
+    if (!symptom || severity === undefined) {
+    return res.status(400).json({
+        error: "symptom og sværhedsgrad skal med"
+    });
     }
 
     const tilladteSymptomer = [
